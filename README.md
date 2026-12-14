@@ -322,7 +322,7 @@ This repository is the shared workspace for research documentation, technical di
 
 ## Research and Ecosystem References
 
-This section brings together key research, technical specifications, implementation work, ecosystem roadmaps, workshops, and community engagements related to post-quantum (PQ) cryptography, networking, and identity infrastructure across the libp2p and Ethereum ecosystems.
+Through our ongoing volunteer efforts, we have been learning, researching, and contributing to post-quantum (PQ) cryptography, networking, and identity infrastructure across the libp2p and Ethereum ecosystems, while actively participating in technical discussions, implementation work, ecosystem initiatives, and community workshops.
 
 ### 1. Post-Quantum Infrastructure Roadmap
 
