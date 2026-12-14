@@ -187,4 +187,4 @@ Potential phases:
 - Measure performance, resource consumption and economic impact.
 - Validate findings in a development environment.
 
-**Phase 4 – Protocol-Level
+Phase 4 – Protocol-Level
