@@ -1,5 +1,3 @@
-# PQ-FIL
-
 # Quantum Readiness for Filecoin
 
 **Researching, benchmarking and prototyping Filecoin's transition towards post-quantum cryptography.**
@@ -11,180 +9,316 @@
 
 ## Overview
 
-Quantum computing represents a long-term challenge for the cryptographic foundations of blockchain networks and decentralised infrastructure.
+Quantum computing presents a long-term challenge to the cryptographic foundations of blockchain networks and decentralised infrastructure. Filecoin relies on a combination of cryptographic primitives, including BLS signatures and pairings, Groth16 proofs, Poseidon, ECDSA, and the Blake, SHA and Keccak hash families. Understanding their long-term security and migration options is important to the resilience of the network.
 
-Filecoin relies on a combination of established cryptographic primitives, including BLS signatures and pairings, Groth16 proofs, Poseidon, ECDSA, and the Blake, SHA and Keccak hash families. While these primitives have served the network well, advances in quantum computing, post-quantum cryptography and next-generation proof systems make it increasingly important to understand their long-term security implications.
+**Quantum Readiness for Filecoin** is an open, volunteer-driven research and engineering initiative to assess the quantum resilience of Filecoin's cryptographic infrastructure and identify practical migration pathways.
 
-**Quantum Readiness for Filecoin** is a volunteer-driven research and engineering initiative focused on evaluating the quantum resilience of Filecoin's cryptographic infrastructure and identifying practical migration pathways.
+The initiative combines protocol and implementation research with performance benchmarking and prototyping. Its intended outputs are a comprehensive technical report, a working prototype of a promising change, and a prioritised roadmap that accounts for security, compatibility, performance and network economics.
 
-Our objective is to move beyond theoretical assessments and develop an evidence-based understanding of the security, performance and economic implications of potential post-quantum alternatives.
+This work builds on existing research and ecosystem discussions. It is intended to complement, not duplicate, ongoing efforts in Filecoin, IPFS, libp2p and multiformats.
 
-The initiative aims to produce a comprehensive technical report, a working prototype and a prioritised roadmap that can help the Filecoin ecosystem make informed long-term cryptographic decisions.
+## Why start now?
+
+A relevant near-term concern is **store-now, decrypt-later (SNDL)**: an adversary may capture encrypted traffic today and retain it for decryption if sufficiently capable quantum computers become available in the future. This makes the evaluation of connection-layer confidentiality and forward secrecy important well before large-scale fault-tolerant quantum computers exist.
+
+A post-quantum transition also takes time. Large public and private swarms, long-lived identities, infrastructure operators and downstream applications may need multi-year upgrade lead time. The goal should therefore be to make opt-in post-quantum capabilities available and interoperable well ahead of any forced migration.
+
+The initiative does **not** assume that Filecoin should immediately change its default key type. The objective is to evaluate and enable well-considered, opt-in post-quantum support while preserving compatibility and giving the ecosystem time to plan.
 
 ## Objectives
 
-We aim to address five primary objectives:
+1. **Cryptographic security assessment:** Map the cryptographic primitives used across Filecoin and assess their security assumptions in a post-quantum setting.
+2. **Alternative constructions:** Evaluate standardised and emerging post-quantum signatures, key-establishment mechanisms, hash constructions and proof systems.
+3. **Performance and economic benchmarking:** Measure signature and proof sizes, verification time, gas, chain bandwidth, storage overhead and storage-provider hardware costs.
+4. **Implementation and dependency mapping:** Identify the changes and dependencies across Lotus, Forest, Venus, Curio, builtin-actors, ref-fvm, rust-fil-proofs, Kubo, Boxo, libp2p and multiformats where relevant.
+5. **Working prototype:** Implement and evaluate a promising component in a development environment or devnet.
+6. **Migration roadmap:** Recommend a staged path, distinguishing changes possible without a network upgrade from those requiring protocol coordination or an upgrade.
 
-1. **Cryptographic Security Assessment:** Evaluate the quantum security outlook of cryptographic primitives currently used across the Filecoin protocol and its supporting infrastructure.
-2. **Alternative Cryptographic Constructions:** Identify and assess suitable post-quantum signatures, proof systems and hash constructions, including relevant SNARK and STARK developments.
-3. **Performance and Economic Benchmarking:** Quantify the impact of potential alternatives on verification time, proof and signature sizes, gas consumption, chain bandwidth, storage requirements and hardware costs.
-4. **Working Prototype:** Implement and benchmark a promising cryptographic alternative or proof-system component in a Filecoin development environment.
-5. **Migration Roadmap:** Develop a staged, technically grounded migration strategy that considers protocol compatibility, implementation dependencies and network upgrade requirements.
+## Research scope
 
-## Research Scope
+### 1. Cryptographic inventory and security assessment
 
-### 1. Cryptographic Inventory and Security Assessment
+Establish where cryptographic primitives are used in Filecoin's protocol, specifications and implementations.
 
-Establish a systematic inventory of cryptographic primitives used across Filecoin.
-
-| Primitive / Construction | Areas of Investigation |
+| Primitive / construction | Areas of investigation |
 |---|---|
-| BLS signatures | Quantum vulnerability, signature aggregation and post-quantum alternatives |
-| Pairings | Long-term security of pairing-based cryptography |
-| Groth16 | Quantum implications for trusted setups and proof-system security |
-| Poseidon | Quantum resistance of algebraic hash constructions and parameter considerations |
-| ECDSA | Exposure to quantum attacks and migration alternatives |
+| BLS signatures and pairings | Current protocol usage, quantum exposure, aggregation and alternative signature approaches |
+| Groth16 | Proof-system assumptions, setup considerations and post-quantum alternatives |
+| Poseidon | Algebraic hash assumptions, parameter choices and security margins |
+| ECDSA | Quantum exposure and migration options |
 | Blake family | Hash security and quantum search considerations |
-| SHA family | Post-quantum security margins and alternative configurations |
+| SHA family | Post-quantum security margins and parameter selection |
 | Keccak | Quantum security margins and parameter selection |
+| libp2p peer identity keys | Key formats, identity compatibility, signatures and opt-in post-quantum identity support |
+| IPNS signing keys | Key-code representation, signing context and decoupling from libp2p-specific wrappers |
 
-For each primitive, the research will investigate:
+For each primitive, document its use, implementation locations, security assumptions, candidate alternatives, operational implications and migration dependencies.
 
-- Where and how it is used in Filecoin.
-- Relevant protocol specifications and implementation locations.
-- Its classical and quantum security assumptions.
-- Potential vulnerabilities under sufficiently capable quantum adversaries.
-- Candidate post-quantum alternatives.
-- Implementation complexity and migration considerations.
+### 2. Standardised post-quantum algorithms
 
-### 2. Post-Quantum Alternatives
+The initial research should include the NIST standards relevant to key establishment and digital signatures:
 
-Evaluate potential alternatives across relevant cryptographic categories.
+| Algorithm | Role | Standard |
+|---|---|---|
+| ML-KEM | Key encapsulation mechanism | [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) |
+| ML-DSA | Digital signatures | [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) |
+| SLH-DSA | Stateless hash-based digital signatures | [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) |
 
-Areas of investigation include:
+These are candidate building blocks for evaluation, not automatic recommendations for every Filecoin use case. Their suitability must be assessed against the protocol's security, interoperability and economic requirements.
 
-- Post-quantum digital signature schemes.
-- Hash-based signature constructions.
-- Lattice-based cryptographic schemes.
-- Post-quantum zero-knowledge proof systems.
-- STARK-based and alternative SNARK constructions.
-- Quantum-resistant hash configurations.
-- Hybrid classical and post-quantum cryptographic approaches.
+Research should also consider hash-based signatures, lattice-based constructions, post-quantum zero-knowledge proof systems, STARKs, alternative SNARK constructions and hybrid classical/post-quantum approaches.
 
-The evaluation will consider established standardisation efforts, including NIST post-quantum cryptography standards, alongside emerging research and constructions relevant to blockchain systems.
+### 3. Existing ecosystem work and standards activity
 
-The goal is not to design new cryptographic primitives, but to evaluate existing constructions and determine their suitability for Filecoin.
+This initiative will track and build on relevant work already underway across Kubo, libp2p, IPNS and multiformats.
 
-### 3. Performance and Economic Analysis
+#### Kubo post-quantum key support
 
-Security alone is not sufficient to determine whether a cryptographic alternative is viable for Filecoin.
+A key ecosystem reference is [Kubo issue #11281: Post-quantum key support in Kubo](https://github.com/ipfs/kubo/issues/11281), opened to coordinate analysis and community input on post-quantum support.
 
-Post-quantum constructions can introduce significantly larger signatures, proofs and public keys, as well as higher computational and verification costs.
+The discussion identifies the need for opt-in post-quantum support well ahead of any forced migration and highlights the importance of multi-year upgrade lead time for large public and private swarms.
 
-We will evaluate alternatives against the following dimensions:
+Topics raised include:
 
-| Metric | What We Will Measure |
+- Support for post-quantum keys in Kubo's `ipfs key` commands.
+- The relationship between libp2p peer identities and IPNS keys.
+- Key-format and codec support across libp2p and multiformats.
+- IPNS signing and key representation.
+- HTTP-only Kubo operation using identities, routing and retrieval mechanisms that do not depend on a libp2p-key-based TLS tunnel or stack.
+- Interoperability, migration planning and community coordination.
+
+The issue also discusses store-now, decrypt-later risk and the importance of evaluating connection-layer forward secrecy.
+
+#### Multiformats and key codecs
+
+Multicodec code points for the NIST post-quantum algorithms are registered or under discussion in the multiformats project. Relevant work includes:
+
+- [ML-KEM public keys – multicodec #358](https://github.com/multiformats/multicodec/issues/358)
+- [ML-DSA public key multicodecs – multicodec #392](https://github.com/multiformats/multicodec/issues/392)
+- [SLH-DSA public keys – multicodec #394](https://github.com/multiformats/multicodec/issues/394)
+- [ML-DSA private keys – multicodec #399](https://github.com/multiformats/multicodec/issues/399)
+- [Self-describing key container codecs (PKIX, PKCS#8, COSE_Key) – multicodec #400](https://github.com/multiformats/multicodec/issues/400)
+- [JWK and JWK Set key codecs – multicodec #403](https://github.com/multiformats/multicodec/issues/403)
+
+These efforts are relevant to portable key representation, serialization and interoperability across implementations.
+
+#### libp2p identity and key support
+
+Relevant specifications and implementation work include:
+
+- [RFC-0004: ML-DSA Key Support for libp2p Peer Identities – libp2p/specs #710](https://github.com/libp2p/specs/issues/710)
+- [Support for PKIX and PKCS#8 keys – libp2p/specs #711](https://github.com/libp2p/specs/issues/711)
+- [PKIX documentation – libp2p/specs #717](https://github.com/libp2p/specs/issues/717)
+
+Research and implementation tracking should cover the new key type in go-libp2p, cross-implementation interoperability tests (including Go and JavaScript), and a go-libp2p release that supports the new key type.
+
+The goal is not to change the default key type away from Ed25519. Default-key policy is a separate decision. This initiative focuses on viable, opt-in post-quantum support and migration readiness.
+
+#### IPNS and Boxo
+
+IPNS introduces additional key-format and signing considerations. Research questions include:
+
+- Whether IPNS should use key codes directly rather than a libp2p-key protobuf wrapper.
+- Whether PKIX and PKCS#8 containers provide a more interoperable representation.
+- Whether IPNS signing should use an IPNS-specific signing context.
+- What changes are needed in Boxo's gateway, IPNS and namesystem components.
+- How Kubo's `ipfs name` commands can support the resulting key and signing model.
+
+Relevant specifications and implementation discussions should be tracked as they evolve.
+
+#### HTTP-oriented IPFS operation
+
+Another area for investigation is an HTTP-only Kubo mode in which identities, routing and retrieval can operate using standardised envelopes and HTTP signatures (including [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421)), rather than relying on a libp2p-key-based TLS tunnel or stack.
+
+This is a broader decoupling and architecture question, not simply a post-quantum algorithm substitution. The research should evaluate its scope, dependencies, security properties and relationship to IPNS migration.
+
+#### Related identity migration research
+
+The initiative will also review approaches that allow existing classical identities to transition safely.
+
+One example is [keygraft](https://github.com/beardthelion/keygraft), which explores binding an ML-DSA-65 key to an existing Ed25519 `did:key` / multicodec identity using a SHA-256 pre-rotation commitment. Its accompanying `pqpolicy` crate explores mixed classical and post-quantum threshold policies. The project reports versioned test vectors with Rust and TypeScript implementations.
+
+This is a relevant research contribution to evaluate, not a preselected Filecoin design.
+
+### 4. Performance and economic analysis
+
+Security alone does not determine whether a cryptographic alternative is viable for Filecoin. Post-quantum constructions can have larger keys, signatures and proofs, and may require more computation or memory.
+
+| Metric | What we will measure |
 |---|---|
-| Signature size | Bytes per signature and impact of aggregation |
-| Proof size | Size of cryptographic proofs and on-chain data |
+| Public and private key size | Serialization size and storage implications |
+| Signature size | Bytes per signature and aggregation characteristics |
+| Proof size | On-chain and off-chain proof data |
 | Verification time | CPU time and computational complexity |
 | Gas consumption | On-chain verification and execution costs |
 | Chain bandwidth | Additional network traffic and blockspace requirements |
 | Storage overhead | Additional state and persistent storage requirements |
 | Hardware requirements | CPU, memory and storage-provider resource consumption |
-| Operational economics | Impact on storage providers, clients and network participants |
+| Operational economics | Effects on providers, clients and network participants |
 
-Where possible, benchmarks will use comparable hardware, datasets and workloads to ensure meaningful comparisons.
+Benchmarks should use documented hardware, software versions, parameters and workloads so that results are reproducible and comparable.
 
-An important consideration throughout this work is ensuring that quantum readiness does not introduce economically prohibitive costs for storage providers or undermine Filecoin's scalability.
+### 5. Filecoin implementation and dependency mapping
 
-### 4. Filecoin Implementation and Dependency Mapping
+Map cryptographic dependencies across the Filecoin ecosystem and identify the likely impact of potential changes.
 
-Map the cryptographic dependencies across the Filecoin ecosystem, identifying where changes may be required and how they propagate through different implementations.
-
-Initial areas of investigation:
-
-| Repository / Component | Research Focus |
+| Repository / component | Research focus |
 |---|---|
-| Lotus | Cryptographic dependencies, node implementation and protocol integration |
-| Forest | Rust implementation compatibility and cryptographic dependencies |
+| [Lotus](https://github.com/filecoin-project/lotus) | Node implementation, protocol integration and cryptographic dependencies |
+| [Forest](https://github.com/ChainSafe/forest) | Rust implementation and cryptographic compatibility |
 | Venus | Implementation-specific cryptographic usage |
-| Curio | Storage-provider workflows and proof-related dependencies |
+| Curio | Storage-provider workflows and proof dependencies |
 | builtin-actors | Actor-level cryptographic operations and protocol assumptions |
-| ref-fvm | Virtual machine execution and cryptographic precompiles |
-| rust-fil-proofs | Storage proof systems and underlying cryptographic constructions |
+| ref-fvm | VM execution and cryptographic precompiles |
+| [rust-fil-proofs](https://github.com/filecoin-project/rust-fil-proofs) | Storage proof systems and underlying cryptographic constructions |
+| [Kubo](https://github.com/ipfs/kubo) | Key commands, identities, IPNS and HTTP-oriented operation |
+| [Boxo](https://github.com/ipfs/boxo) | Gateway, IPNS and namesystem integration |
+| [go-libp2p](https://github.com/libp2p/go-libp2p) and other libp2p implementations | Peer identity keys, transport security and interoperability |
+| [multiformats](https://github.com/multiformats) | Key codecs, multicodec assignments and portable representations |
 
-The dependency mapping will help identify:
+The dependency map should distinguish protocol-level changes, implementation-level changes, shared library changes and application-level migration work.
 
-- Shared cryptographic libraries and dependencies.
-- Protocol-level versus implementation-level changes.
-- Compatibility requirements across Filecoin clients.
-- Potential migration paths without network upgrades.
-- Changes that would require coordinated protocol or network upgrades.
+### 6. Working prototype
 
-### 5. Working Prototype
+Develop a working prototype demonstrating the feasibility of a promising post-quantum alternative or migration component.
 
-Develop a working prototype demonstrating the feasibility of a promising post-quantum cryptographic alternative.
+Candidate prototype areas may include:
 
-The prototype will focus on a carefully selected component, such as:
+- ML-DSA key support in an identity or signing workflow.
+- A key-codec and key-container interoperability path.
+- A hybrid classical/post-quantum identity binding or migration mechanism.
+- A post-quantum verification component relevant to Filecoin proofs.
+- A selected proof-system component with measurable Filecoin-relevant costs.
 
-- An alternative signature scheme.
-- A post-quantum verification component.
-- An alternative proof-system construction.
-- A hybrid cryptographic approach.
+The prototype will be selected based on the initial research and feasibility assessment. It should run in a development environment or devnet where practical.
 
-The prototype should run in a Filecoin development environment or devnet, wherever practical.
+Expected outputs:
 
-Expected prototype outputs:
-
-- Reproducible implementation.
+- Reproducible implementation and setup instructions.
 - Documented architecture and integration points.
 - Test cases and validation results.
-- Performance benchmarks.
-- Signature or proof-size comparisons.
+- Cross-implementation interoperability results where applicable.
+- Key, signature or proof-size comparisons.
 - Verification and computational cost measurements.
-- Economic implications and identified limitations.
+- Economic implications, limitations and open questions.
 
-The prototype is intended for research and evaluation, not production deployment.
+The prototype is for research and evaluation, not production deployment.
 
-## Expected Deliverables
+## Expected deliverables
 
 | Deliverable | Description |
 |---|---|
-| D1: Cryptographic Inventory | Comprehensive mapping of cryptographic primitives and their usage across Filecoin |
-| D2: Security Assessment | Quantum security analysis and candidate alternatives for each relevant primitive |
-| D3: Comparative Benchmarking | Quantitative comparison of security, performance, resource requirements and economic implications |
-| D4: Dependency Map | Cross-repository dependency analysis covering major Filecoin implementations |
-| D5: Working Prototype | Demonstration of a promising alternative cryptographic construction in a development environment |
-| D6: Migration Roadmap | Prioritised, staged migration strategy, including changes possible without network upgrades |
-| D7: Final Research Report | Consolidated technical report with findings, recommendations, benchmarks and references |
+| D1: Cryptographic inventory | Mapping of primitives, use cases and implementation locations |
+| D2: Security assessment | Quantum security analysis and candidate alternatives |
+| D3: Comparative benchmarks | Performance, resource and economic measurements |
+| D4: Dependency map | Cross-repository analysis covering Filecoin and relevant IPFS/libp2p components |
+| D5: Working prototype | Demonstration of a selected alternative or migration component |
+| D6: Migration roadmap | Staged migration plan, including changes possible without network upgrades |
+| D7: Final report | Consolidated findings, recommendations, benchmarks and references |
 
-## Migration Strategy
+## Proposed work plan
 
-A central outcome of this initiative will be a practical migration roadmap.
+### Phase 1 – Research and inventory
 
-Rather than assuming that all cryptographic components need to change simultaneously, we will investigate a staged approach.
+- Review existing Filecoin and ecosystem research.
+- Catalogue cryptographic primitives and their use.
+- Map relevant specifications, repositories and active discussions.
+- Prioritise security and migration questions.
 
-Potential phases:
+### Phase 2 – Alternatives and feasibility
 
-**Phase 1 – Assessment and Prioritisation**
+- Evaluate standardised post-quantum algorithms and proof systems.
+- Compare key formats, codecs and identity representations.
+- Assess compatibility and implementation maturity.
+- Identify the most promising prototype candidate.
 
-- Inventory cryptographic dependencies.
-- Assess quantum security exposure.
-- Identify the most critical protocol components.
-- Evaluate candidate alternatives.
+### Phase 3 – Prototype and benchmarks
 
-**Phase 2 – Compatibility and Low-Disruption Changes**
+- Implement the selected proof of concept.
+- Develop repeatable test and benchmark workloads.
+- Measure security-relevant properties, sizes, performance and costs.
+- Document interoperability and integration findings.
 
-- Identify cryptographic configurations that can evolve without a network upgrade.
-- Examine application-level and implementation-level alternatives.
-- Investigate hybrid approaches and backward compatibility.
+### Phase 4 – Migration planning
 
-**Phase 3 – Prototyping and Benchmarking**
+- Identify changes that can be made without a network upgrade.
+- Identify protocol and implementation changes requiring coordination.
+- Evaluate hybrid and opt-in transition strategies.
+- Document compatibility, operational and ecosystem risks.
 
-- Select a promising cryptographic component.
-- Develop a working prototype.
-- Measure performance, resource consumption and economic impact.
-- Validate findings in a development environment.
+### Phase 5 – Report and roadmap
 
-Phase 4 – Protocol-Level
+- Consolidate research and benchmark results.
+- Prioritise recommendations by urgency, feasibility and impact.
+- Compare Filecoin's position with other ecosystems.
+- Publish a staged roadmap and areas for follow-on work.
+
+## Out of scope
+
+- Production deployment or activation of post-quantum cryptography.
+- Designing new cryptographic primitives.
+- Unilateral changes to Filecoin protocol specifications.
+- Changing default key types as part of this research.
+- Recommending a network upgrade without appropriate ecosystem review and coordination.
+
+Any production adoption would require independent cryptographic review, implementation, testing and the relevant Filecoin governance and upgrade processes.
+
+## Collaboration and contributions
+
+We welcome contributions from cryptographers, protocol engineers, Filecoin and IPFS developers, researchers, storage providers and the wider decentralised infrastructure community.
+
+Relevant expertise includes:
+
+- Post-quantum cryptography and applied cryptographic engineering.
+- Zero-knowledge proofs, SNARKs and STARKs.
+- Filecoin storage proofs and protocol engineering.
+- libp2p, IPFS, IPNS and multiformats.
+- Rust, Go, JavaScript and systems programming.
+- Performance benchmarking and hardware optimisation.
+- Protocol economics and migration planning.
+
+Ways to contribute:
+
+1. Review cryptographic primitives and their security assumptions.
+2. Research post-quantum alternatives and academic publications.
+3. Map dependencies in Filecoin, Kubo, Boxo, libp2p and multiformats.
+4. Review relevant specifications and open implementation discussions.
+5. Build proof-of-concept integrations and interoperability tests.
+6. Develop reproducible benchmarks.
+7. Analyse performance and economic trade-offs.
+8. Document migration strategies and open questions.
+
+Research notes, issue triage, documentation, code and technical reviews are all valuable contributions.
+
+## Working principles
+
+- **Security first:** Ground recommendations in established cryptographic research and explicit security assumptions.
+- **Evidence over speculation:** Support conclusions with reproducible benchmarks and documented analysis.
+- **Economic sustainability:** Account for Filecoin's chain, storage-provider and operational constraints.
+- **Incremental migration:** Prefer staged and interoperable transitions over disruptive changes.
+- **Opt-in readiness:** Enable evaluation and adoption paths before any forced migration is necessary.
+- **Open research:** Publish findings, methods, benchmarks and limitations transparently.
+- **Ecosystem collaboration:** Build on ongoing work across Filecoin, IPFS, libp2p and multiformats.
+
+## Initial resources
+
+- [Filecoin R&D – RFP 6: Quantum Readiness for Filecoin](https://www.filpgf.io/rnd/#rfp-6)
+- [Kubo issue #11281 – Post-quantum key support in Kubo](https://github.com/ipfs/kubo/issues/11281)
+- [NIST Post-Quantum Cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- [NIST FIPS 203 – ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
+- [NIST FIPS 204 – ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
+- [NIST FIPS 205 – SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+- [libp2p specifications](https://github.com/libp2p/specs)
+- [Multiformats and multicodec](https://github.com/multiformats/multicodec)
+- [Keygraft reference implementation](https://github.com/beardthelion/keygraft)
+- [Filecoin documentation](https://docs.filecoin.io/)
+
+## Project status
+
+**Research initiative – initial exploration and collaboration.**
+
+This repository is the shared workspace for research documentation, technical discussions, dependency mapping, prototype development and benchmarking results. Findings and implementation artifacts will be published progressively as the work advances.
+
+---
+
+**Let's prepare Filecoin for the post-quantum era through rigorous research, practical engineering and open collaboration.**
