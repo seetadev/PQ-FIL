@@ -15,7 +15,7 @@ agreement, specification maturity, resourcing, and security review)
 This roadmap proposes a coordinated approach to post-quantum
 cryptography (PQC) readiness across the Filecoin and IPFS ecosystems. It
 is intended to be integrated with ongoing research, implementation,
-standards, and ecosystem efforts---not to establish a parallel programme
+standards, and ecosystem efforts, not to establish a parallel programme
 or presume decisions on behalf of maintainers.
 
 The work should turn existing discussions and specifications into
@@ -88,7 +88,7 @@ computers.
 
 ## 3. Research and ecosystem workstreams
 
-### Workstream A --- Cryptographic architecture, threat modelling, and dependency mapping
+### Workstream A - Cryptographic architecture, threat modelling, and dependency mapping
 
 **Objective:** Establish a shared view of where cryptographic algorithms
 are used and what needs to change.
@@ -116,7 +116,7 @@ Research and activities:
 -   Prioritized gap analysis.
 -   Architecture decision records and implementation requirements.
 
-### Workstream B --- Identity, key formats, and multiformats
+### Workstream B - Identity, key formats, and multiformats
 
 **Objective:** Enable PQ-capable identities and interoperable key
 representations.
@@ -143,7 +143,7 @@ Research and activities:
 -   Versioned test vectors.
 -   Key-management and migration recommendations.
 
-### Workstream C --- libp2p secure transport and interoperability
+### Workstream C - libp2p secure transport and interoperability
 
 **Objective:** Introduce PQ-capable key establishment while maintaining
 interoperability with existing peers.
@@ -200,7 +200,7 @@ Research and activities:
 -   End-to-end IPNS test vectors.
 -   Migration and operator documentation.
 
-### Workstream E --- HTTP, gateways, delegated services, and retrieval
+### Workstream E - HTTP, gateways, delegated services, and retrieval
 
 **Objective:** Assess PQ-capable authentication for services that
 communicate over HTTP or use delegated infrastructure.
@@ -226,7 +226,7 @@ Research and activities:
 -   Prototype for selected gateway or delegated-service workflows.
 -   Interoperability and operational guidance.
 
-### Workstream F --- Filecoin protocol and storage infrastructure assessment
+### Workstream F - Filecoin protocol and storage infrastructure assessment
 
 **Objective:** Determine which Filecoin protocol and infrastructure
 components require PQ research, and identify the appropriate
@@ -261,7 +261,7 @@ Research and activities:
 -   Recommendations for further research, experiments, or formal
     protocol proposals.
 
-### Workstream G --- Migration, observability, and ecosystem readiness
+### Workstream G - Migration, observability, and ecosystem readiness
 
 **Objective:** Make adoption measurable and operationally manageable.
 
@@ -315,7 +315,7 @@ Activities:
 -   Establish coordination with relevant maintainers and the Filecoin
     Implementer Sync team.
 
-**Milestone M1 --- Architecture and dependency baseline**
+**Milestone M1 - Architecture and dependency baseline**
 
 Completion evidence:
 
@@ -333,9 +333,9 @@ Completion evidence:
 -   Defined IPNS and Filecoin research tracks.
 -   Initial test-vector and interoperability plan.
 
-### Phase 2 --- Core prototypes and interoperability
+### Phase 2 - Core prototypes and interoperability
 
-**Indicative window:** Q2--Q3 2027
+**Indicative window:** Q2-Q3 2027
 
 **Focus:** Validate PQ identity and transport designs in representative
 implementations.
@@ -352,7 +352,7 @@ Activities:
 -   Benchmark performance and resource overhead.
 -   Review downgrade, fallback, and mixed-network behaviour.
 
-**Milestone M3 --- PQ identity prototype**
+**Milestone M3 - PQ identity prototype**
 
 Completion evidence:
 
@@ -360,7 +360,7 @@ Completion evidence:
 -   Reproducible test vectors.
 -   Documented key-format and compatibility behaviour.
 
-**Milestone M4 --- Transport interoperability prototype**
+**Milestone M4 - Transport interoperability prototype**
 
 Completion evidence:
 
@@ -369,7 +369,7 @@ Completion evidence:
 -   Performance measurements and security considerations.
 -   Documented unresolved issues and next steps.
 
-### Phase 3 --- IPFS naming and node integration
+### Phase 3 - IPFS naming and node integration
 
 **Indicative window:** Q3--Q4 2027
 
@@ -386,7 +386,7 @@ Activities:
 -   Assess gateway and resolver compatibility.
 -   Document identity migration and recovery scenarios.
 
-**Milestone M5 --- PQ-capable IPNS and Kubo prototype**
+**Milestone M5 - PQ-capable IPNS and Kubo prototype**
 
 Completion evidence:
 
@@ -395,9 +395,9 @@ Completion evidence:
 -   End-to-end IPNS tests.
 -   Documented compatibility and migration behaviour.
 
-### Phase 4 --- Infrastructure and Filecoin pilots
+### Phase 4 - Infrastructure and Filecoin pilots
 
-**Indicative window:** Q4 2027--Q2 2028
+**Indicative window:** Q4 2027-Q2 2028
 
 **Focus:** Validate selected use cases in gateways, delegated services,
 and Filecoin infrastructure.
@@ -423,7 +423,7 @@ Completion evidence:
 -   Filecoin protocol cryptographic dependency assessment.
 -   Performance, compatibility, and operational findings.
 
-### Phase 5 --- Readiness, migration guidance, and progressive adoption
+### Phase 5 - Readiness, migration guidance, and progressive adoption
 
 **Indicative window:** H2 2028--2029
 
@@ -442,7 +442,7 @@ Activities:
 -   Identify remaining protocol-level research and standardization
     needs.
 
-**Milestone M7 --- Ecosystem readiness package**
+**Milestone M7 - Ecosystem readiness package**
 
 Completion evidence:
 
@@ -456,7 +456,7 @@ Completion evidence:
 A focused initial programme can create useful outputs without waiting
 for every specification or protocol decision to be finalized.
 
-### Days 1--30 --- Consolidate and map
+### Days 1--30 - Consolidate and map
 
 -   Review [Kubo #11281](https://github.com/ipfs/kubo/issues/11281).
 -   Create a cross-project dependency map.
@@ -469,7 +469,7 @@ for every specification or protocol decision to be finalized.
 **Output:** Shared technical baseline, open-questions register, and
 agreed initial priorities.
 
-### Days 31--60 --- Prototype and evaluate
+### Days 31--60 - Prototype and evaluate
 
 -   Test ML-DSA identity creation and verification.
 -   Evaluate hybrid X25519 + ML-KEM transport approaches.
@@ -481,7 +481,7 @@ agreed initial priorities.
 **Output:** Prototype results, test vectors, benchmark report, and
 design recommendations.
 
-### Days 61--90 --- Demonstrate and report
+### Days 61--90 - Demonstrate and report
 
 -   Demonstrate PQ identity creation and verification.
 -   Demonstrate a selected transport or handshake prototype where
