@@ -367,7 +367,8 @@ Research presentations, technical workshops, and ecosystem collaborations advanc
 - **University of Tokyo / BGIN – BSAQ2026 Workshop**
   - [Workshop Programme](https://bgin-global.org/events/20261130-bsaq2026#program)
 - **Related Research Discussion**
-  - [Research and Ecosystem Discussion on X](https://x.com/adust09/status/2125509226198085712)
+  - [1 - Research and Ecosystem Discussion on X](https://x.com/adust09/status/2125509226198085712)
+  - [2 - Research and Ecosystem Discussion on X](https://x.com/adust09/status/2132499468779933832)
 
 
 *These references provide a foundation for understanding ongoing research, protocol standardization, implementation efforts, and ecosystem collaboration toward quantum-resistant networking and identity infrastructure.*
