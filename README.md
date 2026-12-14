@@ -319,50 +319,57 @@ Research notes, issue triage, documentation, code and technical reviews are all 
 
 This repository is the shared workspace for research documentation, technical discussions, dependency mapping, prototype development and benchmarking results. Findings and implementation artifacts will be published progressively as the work advances.
 
----
-
 
 ## Research and Ecosystem References
 
-Our broader research and ecosystem references include:
-1. PQ infrastructure roadmap: Collaborative efforts in PQ @ Ethereum eco-system
+This section brings together key research, technical specifications, implementation work, ecosystem roadmaps, workshops, and community engagements related to post-quantum (PQ) cryptography, networking, and identity infrastructure across the libp2p and Ethereum ecosystems.
 
-Technical research: https://hackmd.io/@adust/Sy39dpKy7l
+### 1. Post-Quantum Infrastructure Roadmap
 
-Ethereum Research: Identifying Nodes with Post-Quantum Keys: https://ethresear.ch/t/identifying-nodes-with-post-quantum-keys/26386
+Collaborative research and ecosystem initiatives focused on advancing post-quantum infrastructure across the Ethereum ecosystem.
 
-Post-quantum networking and identity infrastructure roadmap: https://github.com/seetadev/libp2p-2035/discussions/20
+- **Collaborative efforts in PQ @ Ethereum Ecosystem**
+  - [Technical Research: Collaborative Post-Quantum Infrastructure](https://hackmd.io/@adust/Sy39dpKy7l)
+- **Ethereum Research: Identifying Nodes with Post-Quantum Keys**
+  - [Research Discussion](https://ethresear.ch/t/identifying-nodes-with-post-quantum-keys/26386)
+- **Post-Quantum Networking and Identity Infrastructure Roadmap**
+  - [libp2p 2035 – Research and Ecosystem Roadmap](https://github.com/seetadev/libp2p-2035/discussions/20)
+- **PQ-Eth Roadmap and Devcon Session**
+  - [PQ-Eth](https://libp2p.tech/pq-eth)
 
-PQ-Eth roadmap and Devcon session: https://libp2p.tech/pq-eth
+### 2. libp2p Specifications and Implementations
 
-Devcon Resilient Networking Hub: https://app.devcon.org/schedule/resilient-networking-hub-building-resilient-ethereum
+Relevant protocol specifications, standardization efforts, and implementation work supporting post-quantum cryptography and interoperable peer identity infrastructure.
 
-Devcon Resilient Networking session: https://app.devcon.org/schedule/resilient-networking-s36
+- **PKIX Support**
+  - [libp2p Specifications PR #717](https://github.com/libp2p/specs/pull/717)
+- **PKIX and PKCS#8 Key Support**
+  - [libp2p Specifications PR #711](https://github.com/libp2p/specs/pull/711)
+- **COSE Key Support**
+  - [libp2p Specifications PR #712](https://github.com/libp2p/specs/pull/712)
+- **ML-DSA Peer Identity Support (RFC-0004)**
+  - [libp2p Specifications PR #710](https://github.com/libp2p/specs/pull/710)
+- **Hybrid Post-Quantum QUIC Key Exchange in py-libp2p**
+  - [py-libp2p PR #1619](https://github.com/libp2p/py-libp2p/pull/1619)
 
-2. libp2p specifications and implementation
+### 3. Research, Workshops, and Ecosystem Participation
 
-PKIX support: https://github.com/libp2p/specs/pull/717
+Research presentations, technical workshops, and ecosystem collaborations advancing resilient networking, post-quantum security, and decentralized infrastructure.
 
-PKIX and PKCS#8 key support: https://github.com/libp2p/specs/pull/711
+- **Devcon 8 – Resilient Networking Hub: Building Resilient Ethereum**
+  - [Resilient Networking Hub](https://app.devcon.org/schedule/resilient-networking-hub-building-resilient-ethereum)
+- **Devcon 8 – Resilient Networking Session**
+  - [Session Details](https://app.devcon.org/schedule/resilient-networking-s36)
+- **PQ-Eth Roadmap and Devcon Session**
+  - [PQ-Eth](https://libp2p.tech/pq-eth)
+- **Shouki Tsuda – Devcon Speaker Profile and Sessions**
+  - [Devcon 8 Speaker Profile](https://cfp.devcon.org/devcon8/speaker/NEWJKN/)
+- **University of Tokyo / BGIN – BSAQ2026 Workshop**
+  - [Workshop Programme](https://bgin-global.org/events/20261130-bsaq2026#program)
+- **Related Research Discussion**
+  - [Research and Ecosystem Discussion on X](https://x.com/adust09/status/2125509226198085712)
 
-COSE key support: https://github.com/libp2p/specs/pull/712
 
-ML-DSA peer identity support (RFC-0004): https://github.com/libp2p/specs/pull/710
-
-py-libp2p hybrid post-quantum QUIC key exchange: https://github.com/libp2p/py-libp2p/pull/1619
-
-3. Research, workshops and ecosystem participation
-
-Devcon Resilient Networking Hub: https://app.devcon.org/schedule/resilient-networking-hub-building-resilient-ethereum
-
-Devcon Resilient Networking session: https://app.devcon.org/schedule/resilient-networking-s36
-
-PQ-Eth roadmap and Devcon session: https://libp2p.tech/pq-eth
-
-Shouki Tsuda's Devcon profile and sessions: https://cfp.devcon.org/devcon8/speaker/NEWJKN/
-
-University of Tokyo / BGIN BSAQ2026 workshop: https://bgin-global.org/events/20261130-bsaq2026#program
-
-Related research discussion: https://x.com/adust09/status/2125509226198085712
+*These references provide a foundation for understanding ongoing research, protocol standardization, implementation efforts, and ecosystem collaboration toward quantum-resistant networking and identity infrastructure.*
 
 **Let's prepare Filecoin for the post-quantum era through rigorous research, practical engineering and open collaboration.**
