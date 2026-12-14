@@ -303,7 +303,7 @@ Research notes, issue triage, documentation, code and technical reviews are all 
 ## Initial resources
 
 - [Filecoin R&D – RFP 6: Quantum Readiness for Filecoin](https://www.filpgf.io/rnd/#rfp-6)
-- [Post-Quantum Cryptography (PQC) Research and Ecosystem Roadmap & Milestones](https://github.com/seetadev/PQ-FIL/blob/main/post_quantum_filecoin_ipfs_research_ecosystem_roadmap.md)
+- [Post-Quantum Cryptography (PQC) Research, Ecosystem Roadmap & Milestones](https://github.com/seetadev/PQ-FIL/blob/main/post_quantum_filecoin_ipfs_research_ecosystem_roadmap.md)
 - [Kubo issue #11281 – Post-quantum key support in Kubo](https://github.com/ipfs/kubo/issues/11281)
 - [NIST Post-Quantum Cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography)
 - [NIST FIPS 203 – ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
@@ -333,7 +333,7 @@ Collaborative research and ecosystem initiatives focused on advancing post-quant
   - [Technical Research: Collaborative Post-Quantum Infrastructure](https://hackmd.io/@adust/Sy39dpKy7l)
 - **Ethereum Research: Identifying Nodes with Post-Quantum Keys**
   - [Research Discussion](https://ethresear.ch/t/identifying-nodes-with-post-quantum-keys/26386)
-  - [Post-Quantum Cryptography (PQC) Research in Filecoin and IPFS and Ecosystem Roadmap & Milestones](https://github.com/seetadev/PQ-FIL/blob/main/post_quantum_filecoin_ipfs_research_ecosystem_roadmap.md)
+  - [Post-Quantum Cryptography (PQC) Research in Filecoin & IPFS, Ecosystem Roadmap & Milestones](https://github.com/seetadev/PQ-FIL/blob/main/post_quantum_filecoin_ipfs_research_ecosystem_roadmap.md)
 - **Post-Quantum Networking and Identity Infrastructure Roadmap**
   - [libp2p 2035 – Research and Ecosystem Roadmap](https://github.com/seetadev/libp2p-2035/discussions/20)
 - **PQ-Eth Roadmap and Devcon Session**
